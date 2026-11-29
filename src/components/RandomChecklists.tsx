@@ -5,6 +5,8 @@ import { MapPin, Calendar, Bird, ClipboardList, ListChecks } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import ChecklistMapWrapper from '@/components/ChecklistMapWrapper'
+import { Button } from '@/components/ui/button'
+
 
 interface TrackPoint {
   lat: number
@@ -206,13 +208,9 @@ export default async function RandomChecklists() {
       </Link>
 
       <div className="flex justify-center mt-5">
-        <Link
-          href="/bird-checklists"
-          className="inline-flex items-center gap-2 bg-amber-300 text-gray-900 rounded-lg border-2 border-black px-5 py-2.5 text-sm font-bold shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
-        >
-          <ClipboardList className="h-4 w-4" />
-          Explore checklists →
-        </Link>
+        <Link href={`/bird-checklists`}>
+        <Button className="mt-3 bg-amber-300 font-black rounded-base"><ClipboardList className="h-4 w-4" />Explore checklists →</Button>
+      </Link>
       </div>
     </section>
   )

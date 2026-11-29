@@ -3,9 +3,11 @@ import configPromise from '@payload-config'
 import ImageCard from '@/components/ui/image-card'
 import Link from 'next/link'
 import { Bird, Camera } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
-// ═══ Hardcode the bird-media ID you want to feature here ═══
-const FEATURED_MEDIA_ID = '3533'
+
+// ═══ Hardcode the bird-media ID you want to feature here ID cardinal 3533 ═══
+const FEATURED_MEDIA_ID = '3525'
 
 export default async function FeaturedPhotoSection() {
   const payload = await getPayload({ config: configPromise })
@@ -95,15 +97,14 @@ export default async function FeaturedPhotoSection() {
   <Camera className="inline-block h-6 w-6 sm:h-6 sm:w-6 text-muted-foreground ml-1.5" />
 </h2>
        
-      <ImageCard caption={caption} imageUrl={imageUrl} className="w-full" />
+      <ImageCard caption={caption} imageUrl={imageUrl} className="w-full mb-8" />
 
       <div className="mt-5 text-center">
         <Link
-          href={'/birds'}
-          className="inline-flex items-center gap-2 rounded-lg bg-background border-2 border-black px-5 py-2.5 text-sm font-bold text-gray-900 dark:text-foreground shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+          href={'/photography'}
         >
-          <Bird className="inline-block h-5 w-5 sm:h-6 sm:w-6 text-muted-foreground ml-1.5" />
-          View more birds →
+          <Button className="bg-main font-black rounded-base"><Camera className="h-4 w-4" />
+          View more photos →</Button>
         </Link>
       </div>
     </section>

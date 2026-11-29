@@ -105,7 +105,7 @@ function truncate(text: string, max: number): string {
 /* ── Project List Item (compact, matching archive style) ── */
 const ProjectListItem = ({ post }: { post: Post }) => (
   <Link href={`/${post.slug}`} className="group block">
-    <div className="flex gap-5 items-center border-b-2 border-black dark:border-border pb-5 transition-all hover:bg-teal-950 pt-2 px-4 -mx-4">
+    <div className="flex gap-5 items-center border-b-2 border-black dark:border-border pb-5 transition-all hover:bg-gray-200 dark:hover:bg-teal-950 pt-2 px-4 -mx-4">
       {/* Thumbnail */}
       {post.heroImage &&
         typeof post.heroImage !== 'number' &&
@@ -279,7 +279,7 @@ View all posts →</Button>
         </Card>
         <div className="flex justify-center mt-auto pt-8">
               <Link href="/archive?category=16" className="text-gray-900 dark:text-foreground">
-                <Button className="rounded-base text-gray-900 font-bold bg-emerald-500 mb-6" variant="neutral">
+                <Button className="rounded-base text-gray-900 font-bold bg-cyan-300 mb-6" variant="neutral">
                   <HelpCircle className="h-4 w-4" />
                   View all quizzes →
                 </Button>
