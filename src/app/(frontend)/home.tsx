@@ -24,14 +24,14 @@ post.heroImage && post.heroImage.url && (
       <div className="px-4 sm:px-2 md:px-4">
         <div className="relative w-full h-48 rounded-base
 overflow-hidden flex-shrink-0">
-          <Image
+          <Link href={`/${post.slug}`}><Image
   src={post.heroImage.url}
   alt={post.title}
   fill
   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
   className="object-cover"
   priority
-/>
+/></Link>
         </div>
       </div>
     )}
@@ -69,7 +69,7 @@ dark:text-gray-300">
         {post.meta?.description || 'No description available'}
       </p>
       <Link href={`/${post.slug}`}>
-        <Button className="mt-3 rounded-base">Read more →</Button>
+        <Button className="mt-3 font-black rounded-base">Read more →</Button>
       </Link>
     </CardContent>
   </Card>
@@ -105,7 +105,7 @@ function truncate(text: string, max: number): string {
 /* ── Project List Item (compact, matching archive style) ── */
 const ProjectListItem = ({ post }: { post: Post }) => (
   <Link href={`/${post.slug}`} className="group block">
-    <div className="flex gap-5 items-center border-b-2 border-black dark:border-border py-5 transition-all hover:bg-gray-50 dark:hover:bg-muted px-4 -mx-4">
+    <div className="flex gap-5 items-center border-b-2 border-black dark:border-border pb-5 transition-all hover:bg-teal-950 pt-2 px-4 -mx-4">
       {/* Thumbnail */}
       {post.heroImage &&
         typeof post.heroImage !== 'number' &&
@@ -148,6 +148,7 @@ const ProjectListItem = ({ post }: { post: Post }) => (
     </div>
   </Link>
 )
+
 
 export default async function HomePage() {
   const payload = await getPayload({ config: configPromise })
@@ -241,7 +242,7 @@ lg:min-h-[calc(100vh-4rem)]">
     </div>
     <div className="flex justify-center mt-8">
       <Link href="/archive">
-        <Button className="rounded-base font-bold bg-background" variant="neutral">
+        <Button className="rounded-base text-gray-900 font-bold bg-orange-400" variant="neutral">
                     <Newspaper className="h-4 w-4" />
 View all posts →</Button>
       </Link>
@@ -252,7 +253,7 @@ View all posts →</Button>
   <BirdingStats />
 
   {/* ── Featured Checklist + Featured Photo side by side ── */}
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
     <RandomChecklists />
     <FeaturedPhotoSection />
   </div>
@@ -268,7 +269,7 @@ View all posts →</Button>
           <HelpCircle className="h-6 w-6 text-muted-foreground" />
         </h2>
         <Card className="border-2 border-black dark:border-border flex flex-col">
-          <CardContent className="flex-1 flex flex-col p-6">
+          <CardContent className="flex-1 flex flex-col">
             <div>
               {quizzes.docs.map((quiz) => (
                 <ProjectListItem key={quiz.id} post={quiz} />
@@ -278,7 +279,7 @@ View all posts →</Button>
         </Card>
         <div className="flex justify-center mt-auto pt-8">
               <Link href="/archive?category=16" className="text-gray-900 dark:text-foreground">
-                <Button className="rounded-base font-bold bg-background" variant="neutral">
+                <Button className="rounded-base text-gray-900 font-bold bg-emerald-500 mb-6" variant="neutral">
                   <HelpCircle className="h-4 w-4" />
                   View all quizzes →
                 </Button>
@@ -295,7 +296,7 @@ View all posts →</Button>
           <CircuitBoard className="h-6 w-6 text-muted-foreground" />
         </h2>
         <Card className="border-2 border-black dark:border-border flex flex-col">
-          <CardContent className="flex-1 flex flex-col p-6">
+          <CardContent className="flex-1 flex flex-col">
             <div>
               {projects.docs.map((project) => (
                 <ProjectListItem key={project.id} post={project} />
@@ -305,7 +306,7 @@ View all posts →</Button>
         </Card>
         <div className="flex justify-center mt-auto pt-8">
               <Link href="/archive?category=5" className="text-gray-900 dark:text-foreground">
-                <Button className="rounded-base font-bold bg-background" variant="neutral">
+                <Button className="rounded-base font-bold text-gray-900 bg-indigo-300" variant="neutral">
                   <CircuitBoard className="h-4 w-4" />
                   View all projects →
                 </Button>
