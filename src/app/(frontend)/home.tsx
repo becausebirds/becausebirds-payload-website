@@ -13,7 +13,7 @@ import BirdingStats from '@/components/BirdingStats'
 import RandomBirdSpotlight from '@/components/RandomBirdSpotlight'
 import FeaturedPhotoSection from '@/components/FeaturedPhotoSection'
 import RandomChecklists from '@/components/RandomChecklists'
-import { Newspaper, CircuitBoard } from 'lucide-react'
+import { Newspaper, CircuitBoard, HelpCircle } from 'lucide-react'
 
 
 const PostCard = ({ post }: { post: Post }) => (
@@ -105,16 +105,13 @@ function truncate(text: string, max: number): string {
 /* ── Project List Item (compact, matching archive style) ── */
 const ProjectListItem = ({ post }: { post: Post }) => (
   <Link href={`/${post.slug}`} className="group block">
-    <div className="flex gap-5 items-center border-b-2 border-black
-dark:border-border py-5 transition-all hover:bg-gray-50
-dark:hover:bg-muted px-4 -mx-4">
+    <div className="flex gap-5 items-center border-b-2 border-black dark:border-border py-5 transition-all hover:bg-gray-50 dark:hover:bg-muted px-4 -mx-4">
       {/* Thumbnail */}
       {post.heroImage &&
         typeof post.heroImage !== 'number' &&
         'url' in post.heroImage &&
         post.heroImage.url && (
-          <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0
-border-2 border-black dark:border-border overflow-hidden">
+          <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 border-2 border-black dark:border-border overflow-hidden">
             <Image
               src={post.heroImage.url}
               alt={post.title}
@@ -127,12 +124,10 @@ border-2 border-black dark:border-border overflow-hidden">
 
       {/* Text */}
       <div className="flex-1 min-w-0">
-        <h2 className="text-base sm:text-lg font-black group-hover:underline
-underline-offset-2 text-gray-900 dark:text-foreground">
+        <h2 className="text-base sm:text-lg font-black group-hover:underline underline-offset-2 text-gray-900 dark:text-gray-300">
           {post.title}
         </h2>
-        <p className="text-xs font-bold text-gray-500 dark:text-muted-foreground
-mt-1">
+        <p className="text-xs font-bold text-gray-500 dark:text-gray-300 mt-1">
           {new Date(post.publishedAt || post.createdAt).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long',
@@ -140,17 +135,14 @@ mt-1">
           })}
         </p>
         {post.content && (
-          <p className="text-sm font-medium text-gray-600
-dark:text-muted-foreground mt-1 truncate">
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-300 mt-1 truncate">
             {truncate(extractTextFromContent(post.content), 150)}
           </p>
         )}
       </div>
 
       {/* Arrow */}
-      <span className="text-2xl font-black flex-shrink-0
-group-hover:translate-x-1 transition-transform text-gray-900
-dark:text-foreground">
+      <span className="text-2xl font-black flex-shrink-0 group-hover:translate-x-1 transition-transform text-gray-900 dark:text-foreground">
         →
       </span>
     </div>
@@ -192,9 +184,25 @@ export default async function HomePage() {
     },
   })
 
+  // Fetch quizzes (posts with 'quiz' category, id 16)
+const quizzes = await payload.find({
+  collection: 'posts',
+  limit: 3,
+  depth: 1,
+  sort: '-publishedAt',
+  where: {
+    _status: {
+      equals: 'published',
+    },
+    categories: {
+      equals: 16,
+    },
+  },
+})
+
+
   return (
-    <div className="relative min-h-screen bg-white dark:bg-background p-2 sm:p-4
-md:p-6 lg:p-8">
+    <div className="relative min-h-screen bg-white dark:bg-background p-2 sm:p-4 md:p-6 lg:p-8">
       {/* SVG Background */}
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-
@@ -249,26 +257,66 @@ View all posts →</Button>
     <FeaturedPhotoSection />
   </div>
 
-  {/* ── Projects Section ── */}
-  {projects.docs.length > 0 && (
-    <section className="mb-24">
+ {/* ── Quizzes + Projects side by side ── */}
+{(quizzes.docs.length > 0 || projects.docs.length > 0) && (
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-24">
+    {/* Quiz Section (left) */}
+    {quizzes.docs.length > 0 && (
+      <section>
         <h2 className="flex items-center gap-2 text-4xl font-black mb-6 tracking-tight text-gray-900 dark:text-foreground">
-        Projects
-        <CircuitBoard className="h-6 w-6 text-muted-foreground" />
-      </h2>
-      <div>
-        {projects.docs.map((project) => (
-          <ProjectListItem key={project.id} post={project} />
-        ))}
-      </div>
-      <div className="flex justify-center mt-8">
-        <Link href="/archive?category=5" className='text-gray-900 dark:text-foreground'>
-          <Button className="rounded-base font-bold bg-background" variant="neutral">          <CircuitBoard className="h-4 w-4" />
- View all projects →</Button>
-        </Link>
-      </div>
-    </section>
-  )}
+          Quizzes
+          <HelpCircle className="h-6 w-6 text-muted-foreground" />
+        </h2>
+        <Card className="border-2 border-black dark:border-border flex flex-col">
+          <CardContent className="flex-1 flex flex-col p-6">
+            <div>
+              {quizzes.docs.map((quiz) => (
+                <ProjectListItem key={quiz.id} post={quiz} />
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+        <div className="flex justify-center mt-auto pt-8">
+              <Link href="/archive?category=16" className="text-gray-900 dark:text-foreground">
+                <Button className="rounded-base font-bold bg-background" variant="neutral">
+                  <HelpCircle className="h-4 w-4" />
+                  View all quizzes →
+                </Button>
+              </Link>
+            </div>
+      </section>
+    )}
+
+    {/* Projects Section (right) */}
+    {projects.docs.length > 0 && (
+      <section>
+        <h2 className="flex items-center gap-2 text-4xl font-black mb-6 tracking-tight text-gray-900 dark:text-foreground">
+          Projects
+          <CircuitBoard className="h-6 w-6 text-muted-foreground" />
+        </h2>
+        <Card className="border-2 border-black dark:border-border flex flex-col">
+          <CardContent className="flex-1 flex flex-col p-6">
+            <div>
+              {projects.docs.map((project) => (
+                <ProjectListItem key={project.id} post={project} />
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+        <div className="flex justify-center mt-auto pt-8">
+              <Link href="/archive?category=5" className="text-gray-900 dark:text-foreground">
+                <Button className="rounded-base font-bold bg-background" variant="neutral">
+                  <CircuitBoard className="h-4 w-4" />
+                  View all projects →
+                </Button>
+              </Link>
+            </div>
+      </section>
+    )}
+  </div>
+)}
+
+
 
 
 </main>

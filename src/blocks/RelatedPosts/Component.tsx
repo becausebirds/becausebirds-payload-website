@@ -2,10 +2,10 @@ import clsx from 'clsx'
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Layers } from 'lucide-react'
 import RichText from '@/components/RichText'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { formatDateTime } from 'src/utilities/formatDateTime'
 
 import type { Post } from '@/payload-types'
 import { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
@@ -16,74 +16,71 @@ export type RelatedPostsProps = {
   introContent?: DefaultTypedEditorState
 }
 
+const formatDate = (value?: string | Date | null) => {
+  if (!value) return '—'
+  const date = new Date(value)
+  return isNaN(date.getTime())
+    ? '—'
+    : date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+}
+
 export const RelatedPosts: React.FC<RelatedPostsProps> = (props) => {
   const { className, docs, introContent } = props
+
+  const posts = (docs ?? []).filter((post): post is Post => typeof post !== 'string')
 
   return (
     <div className={clsx('lg:container', className)}>
       {introContent && <RichText data={introContent} enableGutter={false} />}
 
-      <h2 className="text-4xl font-black text-gray-900 dark:text-foreground mb-8 tracking-tight">
+      <h2 className="flex items-center gap-2 text-4xl font-black text-gray-900 dark:text-foreground mb-8 tracking-tight">
         Related Posts
+        <Layers className="h-6 w-6 text-muted-foreground" />
       </h2>
 
-      {/* Grid updated to match homepage: 3 columns on large screens */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {docs?.map((post, index) => {
-          if (typeof post === 'string') return null
+      <div className="overflow-x-auto border-2 border-black dark:border-border rounded-base">
+        <table className="w-full text-left text-sm">
+          <tbody>
+            {posts.map((post, index) => {
+              const categories = Array.isArray(post.categories) ? post.categories : []
+              const href = `/${post.slug}`
+              const thumb =
+                post.heroImage && typeof post.heroImage !== 'number' && 'url' in post.heroImage
+                  ? post.heroImage.url
+                  : null
 
-          return (
-            <Card key={index} className="border-2 border-black dark:border-border h-full flex flex-col">
-              {/* Featured Image */}
-              {post.heroImage && typeof post.heroImage !== 'number' && 'url' in post.heroImage && post.heroImage.url && (
-                <div className="px-4 sm:px-2 md:px-4 pt-4">
-                  <div className="relative w-full h-48 rounded-base overflow-hidden flex-shrink-0">
-                    <Image
-                      src={post.heroImage.url}
-                      alt={post.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              )}
-
-              <CardHeader className="pb-0">
-                <CardTitle className="text-xl font-black">
-                  <Link href={`/${post.slug}`} className="hover:underline text-foreground">
-                    {post.title}
-                  </Link>
-                </CardTitle>
-                <CardDescription className="text-sm font-bold text-gray-500 dark:text-muted-foreground">
-                  {new Date(post.publishedAt || post.createdAt).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </CardDescription>
-                {post.categories && Array.isArray(post.categories) && post.categories.length > 0 && (
-                  <div className="flex flex-wrap gap-2 my-3">
-                    {post.categories.map((category) => {
-                      if (typeof category === 'object' && 'id' in category) {
-                        return <Badge key={category.id}>{category.title}</Badge>
-                      }
-                      return null
-                    })}
-                  </div>
-                )}
-              </CardHeader>
-
-              <CardContent className="flex-1 flex flex-col pt-0">
-                <p className="leading-relaxed text-base flex-1 text-gray-700 dark:text-gray-300 mt-2">
-                  {post.meta?.description || 'No description available'}
-                </p>
-                <Link href={`/${post.slug}`}>
-                  <Button className="mt-3 rounded-base">Read more →</Button>
-                </Link>
-              </CardContent>
-            </Card>
-          )
-        })}
+              return (
+                <tr
+                  key={post.id ?? index}
+                  className={clsx(
+                    'border-t-2 border-black dark:border-border first:border-t-0',
+                    index % 2 === 1 ? 'bg-muted/40' : 'bg-transparent',
+                  )}
+                >
+                  <td className="p-0 align-top w-24">
+                    <Link href={href} className="group block px-4 py-3">
+                      {thumb && (
+                        <div className="relative w-20 h-14 rounded-base overflow-hidden">
+                          <Image src={thumb} alt={post.title} fill className="object-cover" />
+                        </div>
+                      )}
+                    </Link>
+                  </td>
+                  <td className="p-0 align-top">
+                    <Link href={href} className="group block px-4 py-3">
+                      <span className="font-black text-foreground group-hover:underline underline-offset-2">
+                        {post.title}
+                      </span>
+                      <p className="mt-1 text-muted-foreground line-clamp-2">
+                        {post.meta?.description || 'No description available'}
+                      </p>
+                    </Link>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   )

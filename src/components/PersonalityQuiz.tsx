@@ -75,7 +75,7 @@ export default function PersonalityQuiz({ quiz }: QuizComponentProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background pt-2 p-0 sm:p-6 md:p-8">
+    <div className="min-h-screen pt-2 p-0 sm:p-6 md:p-8">
       <div className="mx-auto max-w-2xl">
         <div className="mb-2">
           <div className="mb-2 flex justify-between">
@@ -110,9 +110,7 @@ foreground">{Math.round(progress)}%</span>
               </div>
             )}
 
-            <h2 className="px-1 pt-0 pb-0 mt-0 mb-0 text-center text-lg font-
-black
-              text-foreground sm:text-3xl">{currentQuestion.title}</h2>
+            <h2 className="px-1 pt-0 pb-0 mt-0 mb-0 text-center text-lg font-black text-foreground sm:text-3xl">{currentQuestion.title}</h2>
 
             <div className="flex flex-col items-center space-y-3 px-2 pb-1 mb-5
               sm:space-y-4 sm:px-6">
@@ -122,8 +120,7 @@ black
                   onClick={() =>
                     handleAnswerSelect(String(answer.personalityIndex))}
                   size="sm"
-                  className="h-12 w-full whitespace-normal break-word px-1 text-
-center sm:p-4"
+                  className="h-12 w-full whitespace-normal text-md px-1 font-bold text-center sm:p-4 text-gray-800"
                 >
                   {answer.title}
                 </Button>
@@ -161,7 +158,7 @@ interface ResultScreenProps {
 
 function ResultScreen({ personality, onRestart }: ResultScreenProps) {
   return (
-    <div className="min-h-screen bg-background pt-2 p-1 sm:p-6 md:p-8">
+    <div className="min-h-screen pt-2 p-1 sm:p-6 md:p-8">
       <div className="mx-auto max-w-2xl">
         <div className="mb-1 text-center">
           <div className="mx-auto h-1 w-24 bg-muted-foreground/40" />
@@ -182,7 +179,7 @@ function ResultScreen({ personality, onRestart }: ResultScreenProps) {
                 alt={personality.title}
                 width={600}
                 height={400}
-                className="h-auto w-full mt-0 mb-0"
+                className="h-auto max-h-[50vh] w-full mt-0 mb-0"
               />
             </div>
           )}
