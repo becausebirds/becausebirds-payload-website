@@ -16,6 +16,8 @@ import PageClient from '../../[slug]/page.client'
 import RichText from '@/components/RichTextServer'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { Feather } from 'lucide-react'
+
 
 
 const LivePreviewListener = dynamicImport(
@@ -83,7 +85,7 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
           <PayloadRedirects disableNotFound url={url} />
           {draft && <LivePreviewListener />}
 
-          <div className="flex flex-col items-center pt-8">
+          <div className="flex flex-col items-center pt-6">
             <div className="container">
               <div className="max-w-[48rem] mx-auto">
                 <h1 className="text-4xl font-bold mb-2">{poem.title}</h1>
@@ -106,7 +108,7 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
 
                     <div className="flex flex-col items-center gap-4 pt-8">
             <div className="container">
-              <div className="max-w-[48rem] mx-auto border-2 md:border-4 border-black dark:border-border bg-amber-50 dark:bg-card shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:md:shadow-[8px_8px_0px_0px_hsl(var(--border))] p-6 md:p-10">
+              <div className="max-w-[48rem] mx-auto border-2 md:border-4 border-black dark:border-border bg-amber-50 dark:bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:md:shadow-[8px_8px_0px_0px_hsl(var(--border))] p-6 md:p-10">
                 <RichText
                   className="max-w-none mx-auto"
                   data={poem.content}
@@ -114,8 +116,8 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
                 />
               </div>
               <div className="max-w-[48rem] mx-auto pt-12">
-                <Button asChild>
-                  <Link href="/poetry">← All poems</Link>
+                <Button asChild className="font-bold">
+                <Link href="/poetry">← All bird poems</Link>
                 </Button>
               </div>
             </div>

@@ -66,18 +66,33 @@ const nullToUndefined = <T,>(obj: T): T => {
   return obj
 }
 
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+// Lexical stores formatting as a bitmask on `format`:
+// 1 bold, 2 italic, 4 strikethrough, 8 underline, 16 code
+function formatText(node: any): string {
+  const f = typeof node.format === 'number' ? node.format : 0
+  let text = escapeHtml(node.text ?? '')
+  if (f & 16) text = `<code>${text}</code>`
+  if (f & 4) text = `<s>${text}</s>`
+  if (f & 8) text = `<u>${text}</u>`
+  if (f & 2) text = `<em>${text}</em>`
+  if (f & 1) text = `<strong>${text}</strong>`
+  return text
+}
+
 // ── Render inline nodes as HTML strings (for dangerouslySetInnerHTML) ──
 function renderInlineHtml(node: any, _key: number): string {
   if (!node) return ''
 
-  if (node.type === 'text') {
-    let text = node.text ?? ''
-    if (node.bold) text = `<strong>${text}</strong>`
-    if (node.italic) text = `<em>${text}</em>`
-    if (node.strikethrough) text = `<s>${text}</s>`
-    if (node.underline) text = `<u>${text}</u>`
-    if (node.code) text = `<code>${text}</code>`
-    return text
+    if (node.type === 'text') {
+    return formatText(node)
   }
 
   if (node.type === 'link') {
@@ -117,15 +132,11 @@ function renderNode(node: any, key: number): React.ReactNode {
 
   switch (node.type) {
     // ── Text node ──
-    case 'text': {
-      let text = node.text ?? ''
-      if (node.bold) text = `<strong>${text}</strong>`
-      if (node.italic) text = `<em>${text}</em>`
-      if (node.strikethrough) text = `<s>${text}</s>`
-      if (node.underline) text = `<u>${text}</u>`
-      if (node.code) text = `<code>${text}</code>`
-      return <span key={key} dangerouslySetInnerHTML={{ __html: text }} />
-    }
+        case 'text':
+      return (
+        <span key={key} dangerouslySetInnerHTML={{ __html: formatText(node) }} />
+      )
+
 
     // ── Link ──
     case 'link': {

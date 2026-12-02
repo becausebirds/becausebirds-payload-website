@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     posts: Post;
     pages: Page;
+    poetry: Poetry;
     quizzes: Quiz;
     media: Media;
     'bird-media': BirdMedia;
@@ -100,6 +101,7 @@ export interface Config {
   collectionsSelect: {
     posts: PostsSelect<false> | PostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    poetry: PoetrySelect<false> | PoetrySelect<true>;
     quizzes: QuizzesSelect<false> | QuizzesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'bird-media': BirdMediaSelect<false> | BirdMediaSelect<true>;
@@ -958,6 +960,56 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "poetry".
+ */
+export interface Poetry {
+  id: number;
+  title: string;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  heroImage?: (number | null) | Media;
+  categories?: (number | Category)[] | null;
+  authors?: (number | User)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  excerpt?: string | null;
+  publishedAt?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Bird media — photos, audio recordings, and videos
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1670,6 +1722,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'poetry';
+        value: number | Poetry;
+      } | null)
+    | ({
         relationTo: 'quizzes';
         value: number | Quiz;
       } | null)
@@ -2153,6 +2209,37 @@ export interface PagesSelect<T extends boolean = true> {
         pullquote?: T | PullquoteBlockSelect<T>;
         buttons?: T | ButtonsBlockSelect<T>;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "poetry_select".
+ */
+export interface PoetrySelect<T extends boolean = true> {
+  title?: T;
+  content?: T;
+  heroImage?: T;
+  categories?: T;
+  authors?: T;
+  populatedAuthors?:
+    | T
+    | {
+        id?: T;
+        name?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  excerpt?: T;
+  publishedAt?: T;
+  generateSlug?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -2987,7 +3074,6 @@ export interface BirdChecklistBlock {
   checklist: number | BirdChecklist;
   showMap?: boolean | null;
   showFullSpeciesList?: boolean | null;
-  disableInnerContainer?: boolean | null;
   minimized?: boolean | null;
   id?: string | null;
   blockName?: string | null;
