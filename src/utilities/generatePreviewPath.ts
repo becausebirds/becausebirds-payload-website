@@ -3,6 +3,7 @@ import { PayloadRequest, CollectionSlug } from 'payload'
 
 const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
   posts: '',
+  poetry: '/poetry',
   pages: '',
   'bird-checklists': 'bird-checklists',
 }
