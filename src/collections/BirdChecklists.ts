@@ -1,6 +1,7 @@
 import { ImportEbirdButton } from '@/collections/BirdChecklists/ImportEbirdButton'
 import type { CollectionConfig } from 'payload'
 import { generatePreviewPath } from '../utilities/generatePreviewPath'
+import { resolveSpeciesRecords } from '@/collections/BirdChecklists/resolveSpeciesRecords'
 
 export const BirdChecklists: CollectionConfig = {
   slug: 'bird-checklists',
@@ -48,19 +49,23 @@ export const BirdChecklists: CollectionConfig = {
   },
 
   hooks: {
+    beforeValidate: [resolveSpeciesRecords],
     afterChange: [
-  async ({ doc, operation }) => {
+  ({ doc, operation }) => {
     if (operation === 'create' || operation === 'update') {
-      await fetch(
+      fetch(
         `${process.env.REVALIDATION_SERVER_URL}/api/revalidate?` +
-        `secret=${process.env.REVALIDATION_SECRET}` +
-        `&path=/bird-checklists` +
-        `&path=/birds`,
-        { signal: AbortSignal.timeout(5000) }
-      )
+          `secret=${process.env.REVALIDATION_SECRET}` +
+          `&path=/bird-checklists` +
+          `&path=/birds`,
+        { signal: AbortSignal.timeout(5000) },
+      ).catch((err) => {
+        console.error('Revalidation failed (BirdChecklists afterChange):', err)
+      })
     }
   },
 ],
+
     afterDelete: [
       async () => {
         try {
@@ -82,7 +87,7 @@ export const BirdChecklists: CollectionConfig = {
     type: 'text',
     label: 'Import from eBird',
     admin: {
-      hidden: true,  // ← Hide it from the UI if you don't want to see it
+      hidden: false,  // ← Hide it from the UI if you don't want to see it
       components: {
         Field: '@/collections/BirdChecklists/eBirdImportField#EbirdImportFieldClient',
       },
