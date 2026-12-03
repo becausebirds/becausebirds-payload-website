@@ -1,3 +1,4 @@
+//components/BlogComments.tsx
 'use client'
 
 import { useState, useRef } from 'react'
@@ -140,10 +141,6 @@ gray-900"
 
   return (
     <section className="my-16 py-8 border-t-2 border-b-2 border-black">
-      <h2 className="text-[1.75rem] font-bold mb-8 uppercase tracking-tighter
-font-['Courier_New',monospace]">
-        Comments from the community
-      </h2>
 
       <div ref={formRef}>
         <AddCommentForm
@@ -155,6 +152,11 @@ font-['Courier_New',monospace]">
           onSuccess={() => setReplyTo(null)}
         />
       </div>
+
+<h2 className="text-[1.75rem] font-bold mb-8 uppercase tracking-tighter
+font-['Courier_New',monospace]">
+        Comments from the community
+      </h2>
 
       {approvedComments.length === 0 ? (
         <p className="text-base text-gray-500 italic dark:text-gray-400">
