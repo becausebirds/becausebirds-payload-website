@@ -24,7 +24,7 @@ export default async function FeaturedPoemSection() {
   if (!poem) return null
 
   return (
-    <section className="mb-12">
+    <section>
       <h2 className="flex items-center gap-2 text-4xl font-black mb-6 tracking-tight text-gray-900 dark:text-foreground">
         Bird poem
         <Feather className="h-6 w-6 text-muted-foreground" />

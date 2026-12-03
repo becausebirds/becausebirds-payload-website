@@ -1,12 +1,11 @@
-//components/RandomChecklists.tsx 
+// components/RandomChecklists.tsx
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { MapPin, Calendar, Bird, ClipboardList, ListChecks } from 'lucide-react'
+import { MapPin, Calendar, Bird, ClipboardList } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import ChecklistMapWrapper from '@/components/ChecklistMapWrapper'
 import { Button } from '@/components/ui/button'
-
 
 interface TrackPoint {
   lat: number
@@ -22,8 +21,6 @@ interface BirdMediaItem {
   alt?: string | null
   rating?: number | null
 }
-
-const FEATURED_CHECKLIST_SLUG = 'S367111873'
 
 async function getBestPhotoForBird(birdId: string): Promise<BirdMediaItem | null> {
   try {
@@ -43,12 +40,8 @@ async function getBestPhotoForBird(birdId: string): Promise<BirdMediaItem | null
 function formatTime(dateStr: string | null | undefined): string | null {
   if (!dateStr) return null
   const d = new Date(dateStr)
-  // Check if there's an actual time component (not just midnight)
-  if (
-    d.getHours() !== 0 ||
-    d.getMinutes() !== 0 ||
-    d.getSeconds() !== 0
-  ) {
+  // Only show a time if there's an actual time component (not just midnight)
+  if (d.getHours() !== 0 || d.getMinutes() !== 0 || d.getSeconds() !== 0) {
     return d.toLocaleTimeString('en-US', {
       hour: 'numeric',
       minute: '2-digit',
@@ -57,15 +50,17 @@ function formatTime(dateStr: string | null | undefined): string | null {
   return null
 }
 
-export default async function RandomChecklists() {
+export default async function FeaturedChecklistSection() {
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
     collection: 'bird-checklists',
+    draft: false,
     limit: 1,
     depth: 2,
+    sort: '-updatedAt',
     where: {
-      slug: { equals: FEATURED_CHECKLIST_SLUG },
+      featured: { equals: true },
       private: { not_equals: true },
     },
   })
@@ -76,9 +71,10 @@ export default async function RandomChecklists() {
   const speciesRecords: any[] = checklist.speciesRecords ?? []
   const totalSpecies = checklist.speciesCount ?? speciesRecords.length
 
-  const timeOfDay = formatTime(checklist.date) ?? (checklist.startTime as string | undefined) ?? null
+  const timeOfDay =
+    formatTime(checklist.date) ?? (checklist.startTime as string | undefined) ?? null
 
-  // Preview the first three birds + fetch their best photo
+  // Preview the first three birds and fetch their best photo
   const previewBirds = await Promise.all(
     speciesRecords.slice(0, 3).map(async (record: any) => {
       const bird = typeof record.bird === 'object' ? record.bird : null
@@ -102,25 +98,21 @@ export default async function RandomChecklists() {
     }),
   )
 
-  const checklistLink =
-    checklist.slug ?? checklist.ebirdChecklistId ?? checklist.id
+  const checklistLink = checklist.slug ?? checklist.ebirdChecklistId ?? checklist.id
 
   return (
-    <section className="mb-12">
+    <section className="mb-6">
       <h2 className="text-4xl sm:text2xl font-black mb-6 tracking-tight text-gray-900 dark:text-foreground">
-  Featured bird checklist
-  <ClipboardList className="inline-block h-5 w-5 sm:h-6 sm:w-6 text-muted-foreground ml-1.5" />
-</h2>
-
+        Featured bird checklist
+        <ClipboardList className="inline-block h-5 w-5 sm:h-6 sm:w-6 text-muted-foreground ml-1.5" />
+      </h2>
 
       <Link href={`/bird-checklists/${checklistLink}`} className="group block">
         <div className="border-2 border-black bg-white dark:bg-card shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))]">
           {/* Mini map */}
           <div className="overflow-hidden border-b-2 border-black">
             <div className="h-36 [&_div]:!h-full [&_div]:!min-h-0">
-              <ChecklistMapWrapper
-                trackPoints={checklist.gpsTrack as TrackPoint[]}
-              />
+              <ChecklistMapWrapper trackPoints={checklist.gpsTrack as TrackPoint[]} />
             </div>
           </div>
 
@@ -156,9 +148,9 @@ export default async function RandomChecklists() {
               </span>
             </div>
 
-            {/* Bird preview — 3 birds with photos when available */}
+            {/* Bird preview: 3 birds with photos when available */}
             {previewBirds.length > 0 && (
-              <div className="mt-3 border-t-2 border-dashed border-gray-400 dark:border-gray-600 pt-3 space-y-2">
+              <div className="mt-6 border-t-2 border-dashed border-gray-400 dark:border-gray-600 pt-4 space-y-2">
                 {previewBirds.map((bird, i) => (
                   <div
                     key={i}
@@ -208,9 +200,12 @@ export default async function RandomChecklists() {
       </Link>
 
       <div className="flex justify-center mt-5">
-        <Link href={`/bird-checklists`}>
-        <Button className="mt-3 bg-amber-300 font-black rounded-base"><ClipboardList className="h-4 w-4" />Explore checklists →</Button>
-      </Link>
+        <Button asChild className="mt-3 bg-amber-300 font-black rounded-base">
+          <Link href="/bird-checklists">
+            <ClipboardList className="h-4 w-4" />
+            Explore checklists →
+          </Link>
+        </Button>
       </div>
     </section>
   )

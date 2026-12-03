@@ -14,6 +14,8 @@ import RandomBirdSpotlight from '@/components/RandomBirdSpotlight'
 import FeaturedPhotoSection from '@/components/FeaturedPhotoSection'
 import RandomChecklists from '@/components/RandomChecklists'
 import { Newspaper, CircuitBoard, HelpCircle } from 'lucide-react'
+import FeaturedPoemSection from '@/components/FeaturedPoemSection'
+
 
 
 const PostCard = ({ post }: { post: Post }) => (
@@ -260,7 +262,7 @@ View all posts →</Button>
 
  {/* ── Quizzes + Projects side by side ── */}
 {(quizzes.docs.length > 0 || projects.docs.length > 0) && (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-24">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
     {/* Quiz Section (left) */}
     {quizzes.docs.length > 0 && (
       <section>
@@ -316,6 +318,12 @@ View all posts →</Button>
     )}
   </div>
 )}
+  {/* ── Bird Poem (centered, same width as a two-column section on desktop) ── */}
+  <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+    <div className="md:col-start-2 md:col-span-2">
+      <FeaturedPoemSection />
+    </div>
+  </div>
 
 
 
