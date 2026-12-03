@@ -107,6 +107,16 @@ export const BirdChecklists: CollectionConfig = {
     },
 
     {
+  name: 'featured',
+  type: 'checkbox',
+  defaultValue: false,
+  admin: {
+    position: 'sidebar',
+    description: 'Show this item in a homepage section.',
+  },
+},
+
+    {
       name: 'ebirdChecklistId',
       type: 'text',
       label: 'eBird Checklist ID',
