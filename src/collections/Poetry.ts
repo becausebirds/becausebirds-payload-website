@@ -135,6 +135,15 @@ export const Poetry: CollectionConfig<'poetry'> = {
       admin: { position: 'sidebar' },
     },
     {
+  name: 'featured',
+  type: 'checkbox',
+  defaultValue: false,
+  admin: {
+    position: 'sidebar',
+    description: 'Show this poem in the homepage "Bird poem" section. Use on one poem at a time.',
+  },
+},
+    {
       name: 'publishedAt',
       type: 'date',
       admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },

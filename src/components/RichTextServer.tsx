@@ -137,7 +137,6 @@ function renderNode(node: any, key: number): React.ReactNode {
         <span key={key} dangerouslySetInnerHTML={{ __html: formatText(node) }} />
       )
 
-
     // ── Link ──
     case 'link': {
       const href =

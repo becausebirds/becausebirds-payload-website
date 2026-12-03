@@ -99,8 +99,8 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
                       })}
                     </time>
                   )}
-                  {authorNames.length > 0 && <span>By {authorNames.join(', ')}</span>}
-                  {categoryTitles.length > 0 && <span>In {categoryTitles.join(', ')}</span>}
+                  {authorNames.length > 0 && <span>by {authorNames.join(', ')}</span>}
+                  {categoryTitles.length > 0 && <span>in {categoryTitles.join(', ')}</span>}
                 </div>
               </div>
             </div>

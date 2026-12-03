@@ -8,6 +8,11 @@ export const BirdMedia: CollectionConfig = {
     defaultColumns: ['filename', 'mimeType', 'rating', 'species', 'checklistId', 'updatedAt'],
     group: 'Birding',
     description: 'Bird media — photos, audio recordings, and videos',
+    components: {
+      beforeList: [
+        '@/collections/BirdMedia/ImportMediaButton#ImportMediaButton',
+      ],
+    },
   },
 
   access: {
@@ -125,6 +130,17 @@ export const BirdMedia: CollectionConfig = {
         description: 'Quality rating out of 5 stars.',
       },
     },
+
+    {
+  name: 'featured',
+  type: 'checkbox',
+  defaultValue: false,
+  admin: {
+    position: 'sidebar',
+    description: 'Show this item in a homepage section.',
+  },
+},
+
 
     // ─── Equipment (Audio only) ─────────────────────────────
     {

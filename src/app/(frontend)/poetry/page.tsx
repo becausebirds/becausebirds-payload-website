@@ -4,6 +4,7 @@ import Link from 'next/link'
 import NavBar from '@/components/navbar'
 import Footer from '@/components/Footer'
 import type { Poetry } from '@/payload-types'
+import { Feather } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -69,11 +70,17 @@ export default async function PoetryListPage() {
 
         <main className="flex-1 max-w-6xl mx-auto px-6 pt-24 pb-8 w-full">
           <div className="mb-10 pb-8 border-b-2 border-gray-200 dark:border-white">
-            <h1 className="text-5xl font-black mb-4 tracking-tight">Bird Poetry</h1>
-            <p className="text-base leading-relaxed max-w-3xl text-gray-600 dark:text-gray-400">
-              I recently started writing bird poetry for fun. They are mostly haikus.
-            </p>
-          </div>
+  <div className="flex items-center gap-3 mb-4">
+    <Feather className="w-8 h-8 shrink-0 text-black dark:text-white" />
+    <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tighter">
+      Bird poetry
+    </h1>
+  </div>
+  <p className="text-base leading-relaxed max-w-3xl text-gray-600 dark:text-gray-400">
+    I recently started writing bird poetry for fun. These poems are mostly haikus.
+  </p>
+</div>
+
 
           {poems.docs.length > 0 ? (
             <div>
