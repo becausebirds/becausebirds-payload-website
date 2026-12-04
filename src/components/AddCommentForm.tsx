@@ -127,7 +127,7 @@ export default function AddCommentForm({
         {replyAuthor ? (
           <>Replying to <em>{replyAuthor}</em></>
         ) : (
-          'Leave a comment'
+          'Leave a reply'
         )}
       </h3>
 
