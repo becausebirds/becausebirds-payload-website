@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Camera } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { FeaturedPhotoLightboxTrigger } from '@/components/FeaturedPhotoLightboxTrigger'
 
 export default async function FeaturedPhotoSection() {
   const payload = await getPayload({ config: configPromise })
@@ -81,13 +82,10 @@ export default async function FeaturedPhotoSection() {
       <div className="group block w-full mb-8">
         <div className="border-2 border-black bg-white dark:bg-card shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))]">
           <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-black">
-            <Image
-              src={photoUrl}
-              alt={photoAlt || birdName || 'Featured bird photo'}
-              fill
-              sizes="(max-width: 768px) 100vw, 900px"
-              className="object-cover"
-            />
+            <FeaturedPhotoLightboxTrigger
+  src={photoUrl}
+  alt={photoAlt || birdName || 'Featured bird photo'}
+/>
           </div>
 
           <div className="bg-gray-200 dark:bg-gray-800 p-4">
