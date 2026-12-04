@@ -78,6 +78,36 @@ function getPhotoUrl(detail: BirdDetail | undefined, baseUrl: string): string | 
   return `${baseUrl}${detail.topPhotoUrl}`
 }
 
+function ProgressivePhoto({ src, alt }: { src: string; alt: string }) {
+  const [loaded, setLoaded] = useState(false)
+
+  return (
+    <>
+      {/* Placeholder: same URL and sizes as the grid thumbnail, so it's served from cache */}
+      <Image
+        src={src}
+        alt=""
+        aria-hidden="true"
+        fill
+        className="object-cover scale-110 blur-[2px]"
+        sizes="80px"
+      />
+      {/* Full-size image fades in over the placeholder once loaded */}
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        className={`object-cover transition-opacity duration-300 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+        sizes="(max-width: 640px) 100vw, 176px"
+        onLoad={() => setLoaded(true)}
+      />
+    </>
+  )
+}
+
+
 /* ── Component ────────────────────────── */
 
 export default function AllBirdsClient({
@@ -298,18 +328,12 @@ const renderExpandedDetail = (bird: Bird) => {
         {/* Image — natural aspect ratio instead of fixed h-32 */}
         <div className="relative aspect-video w-full flex-shrink-0 overflow-hidden rounded-xl border-2 border-black bg-emerald-200 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:border-gray-600 dark:bg-gray-800 dark:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.3)]">
           {photoUrl ? (
-            <Image
-              src={photoUrl}
-              alt={bird.comName}
-              fill
-              className="object-cover"
-              sizes="(max-width: 640px) 100vw, 176px"
-            />
-          ) : (
-            <span className="flex h-full w-full items-center justify-center text-4xl">
-              🦜
-            </span>
-          )}
+  <ProgressivePhoto src={photoUrl} alt={bird.comName} />
+) : (
+  <span className="flex h-full w-full items-center justify-center text-4xl">
+    🦜
+  </span>
+)}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <h3 className="truncate text-2xl font-black uppercase text-gray-800 dark:text-gray-100">
