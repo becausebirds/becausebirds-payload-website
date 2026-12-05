@@ -15,6 +15,12 @@ import FeaturedPhotoSection from '@/components/FeaturedPhotoSection'
 import RandomChecklists from '@/components/RandomChecklists'
 import { Newspaper, CircuitBoard, HelpCircle } from 'lucide-react'
 import FeaturedPoemSection from '@/components/FeaturedPoemSection'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Because Birds | a birdwatching blog by Jeff Mann',
+  description: 'A blog with birding summaries, reviews, birdsong recordings, photos, and more.',
+}
 
 
 
