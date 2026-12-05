@@ -71,13 +71,13 @@ export default async function PoetryListPage() {
         <main className="flex-1 max-w-6xl mx-auto px-6 pt-24 pb-8 w-full">
           <div className="mb-10 pb-8 border-b-2 border-gray-200 dark:border-white">
   <div className="flex items-center gap-3 mb-4">
-    <Feather className="w-8 h-8 shrink-0 text-black dark:text-white" />
-    <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tighter">
+    <h1 className="text-4xl md:text-4xl font-bold tracking-tighter">
       Bird poetry
     </h1>
+    <Feather className="w-8 h-8 shrink-0 text-black dark:text-white" />
   </div>
   <p className="text-base leading-relaxed max-w-3xl text-gray-600 dark:text-gray-400">
-    I recently started writing bird poetry for fun. These poems are mostly haikus.
+    I recently started writing bird poetry. Most of these poems are haikus.
   </p>
 </div>
 

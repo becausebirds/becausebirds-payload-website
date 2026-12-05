@@ -88,8 +88,26 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
           <div className="flex flex-col items-center pt-6">
             <div className="container">
               <div className="max-w-[48rem] mx-auto">
-                <h1 className="text-4xl font-bold mb-2">{poem.title}</h1>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+               <h1 className="flex items-center gap-2 text-4xl font-black mb-6 tracking-tight text-gray-900 dark:text-foreground">
+        Bird poem
+        <Feather className="h-6 w-6 text-muted-foreground" />
+      </h1>
+              </div>
+            </div>
+          </div>
+
+                    <div className="flex flex-col items-center gap-4 pt-8">
+            <div className="container">
+              <div className="max-w-[36rem] mx-auto border-2 md:border-4 border-black dark:border-border bg-amber-50 dark:bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:md:shadow-[8px_8px_0px_0px_hsl(var(--border))] p-6 md:p-10">
+                <RichText
+                  className="max-w-none mx-auto"
+                  data={poem.content}
+                  enableGutter={false}
+                />
+              </div>
+<div className="max-w-[36rem] mx-auto pt-2">
+<div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+  <h2 className="font-bold">{poem.title}</h2>
                   {poem.publishedAt && (
                     <time dateTime={poem.publishedAt}>
                       {new Date(poem.publishedAt).toLocaleDateString('en-US', {
@@ -102,19 +120,7 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
                   {authorNames.length > 0 && <span>by {authorNames.join(', ')}</span>}
                   {categoryTitles.length > 0 && <span>in {categoryTitles.join(', ')}</span>}
                 </div>
-              </div>
-            </div>
-          </div>
-
-                    <div className="flex flex-col items-center gap-4 pt-8">
-            <div className="container">
-              <div className="max-w-[48rem] mx-auto border-2 md:border-4 border-black dark:border-border bg-amber-50 dark:bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:md:shadow-[8px_8px_0px_0px_hsl(var(--border))] p-6 md:p-10">
-                <RichText
-                  className="max-w-none mx-auto"
-                  data={poem.content}
-                  enableGutter={false}
-                />
-              </div>
+</div>
               <div className="max-w-[48rem] mx-auto pt-12">
                 <Button asChild className="font-bold">
                 <Link href="/poetry">← All bird poems</Link>
