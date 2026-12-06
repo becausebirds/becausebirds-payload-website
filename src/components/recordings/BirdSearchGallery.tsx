@@ -26,7 +26,7 @@ export default function BirdSearchGallery({ birds }: { birds: BirdEntry[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search birds by name..."
           aria-label="Search birds by name"
-          className="w-full border-2 border-black dark:border-border bg-white dark:bg-gray-700 py-2 pl-10 pr-3 text-sm font-bold text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
+          className="w-full border-2 border-black dark:border-border bg-white dark:bg-gray-700 py-2 pl-10 pr-3 text-sm font-bold text-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
         />
       </div>
 

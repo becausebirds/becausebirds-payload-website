@@ -74,35 +74,46 @@ function RecordingRow({ rec, onPlay }: { rec: Recording; onPlay: () => void }) {
   const location = [rec.county, rec.region, rec.country].filter(Boolean).join(' · ') || '—'
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 border-b-2 border-black last:border-b-0 hover:bg-gray-100 dark:hover:bg-teal-950 transition-colors">
-      <div className="flex flex-wrap gap-1.5 min-w-[140px] flex-1">
-        {rec.soundTypes.length > 0 ? (
-          rec.soundTypes.map((t) => (
-            <span
-              key={t}
-              className="rounded-md border-2 border-black bg-fuchsia-200 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] text-gray-900"
-            >
-              {t}
-            </span>
-          ))
-        ) : (
-          <span className="text-xs font-bold text-muted-foreground">Untagged</span>
-        )}
+    <div className="flex items-center justify-between gap-3 px-4 py-3 border-b-2 border-black last:border-b-0 hover:bg-gray-100 dark:hover:bg-teal-950 transition-colors">
+      {/* Metadata column (left) */}
+      <div className="flex flex-col gap-2 min-w-0 flex-1">
+        {/* Sound type tags / untagged */}
+        <div className="flex flex-wrap gap-1.5">
+          {rec.soundTypes.length > 0 ? (
+            rec.soundTypes.map((t) => (
+              <span
+                key={t}
+                className="rounded-md border-2 border-black bg-fuchsia-200 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] text-gray-900"
+              >
+                {t}
+              </span>
+            ))
+          ) : (
+            <span className="text-xs font-bold text-muted-foreground">Untagged</span>
+          )}
+        </div>
+
+        {/* Duration + date on one line */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-300">
+            <Clock className="h-3 w-3 flex-shrink-0" /> {formatDuration(duration)}
+          </span>
+          <span className="flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-300">
+            <Calendar className="h-3 w-3 flex-shrink-0" /> {formatDate(rec.date)}
+          </span>
+        </div>
+
+        {/* Location on its own line, truncates if too long */}
+        <span className="flex items-center gap-1 min-w-0 text-xs font-bold text-gray-600 dark:text-gray-300">
+          <MapPin className="h-3 w-3 flex-shrink-0" />
+          <span className="truncate">{location}</span>
+        </span>
       </div>
 
-      <span className="flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-300">
-        <Clock className="h-3 w-3" /> {formatDuration(duration)}
-      </span>
-      <span className="flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-300">
-        <Calendar className="h-3 w-3" /> {formatDate(rec.date)}
-      </span>
-      <span className="flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-300">
-        <MapPin className="h-3 w-3" /> {location}
-      </span>
-
+      {/* Action (right, always) */}
       <Button
         onClick={onPlay}
-        className="font-black rounded-base bg-fuchsia-500 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
+        className="flex-shrink-0 self-center font-black rounded-base bg-fuchsia-500 text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
       >
         Play
       </Button>
@@ -175,7 +186,7 @@ function BirdItem({
       </button>
 
       {isOpen && (
-        <div className="border-t-2 border-black bg-white dark:bg-gray-800">
+        <div className="border-t-2 border-black bg-gray-200 dark:bg-gray-800">
           {bird.recordings.length === 0 ? (
             <p className="flex items-center gap-2 p-4 text-sm font-bold text-muted-foreground">
               <Headphones className="h-4 w-4" /> No recordings yet

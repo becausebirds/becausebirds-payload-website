@@ -51,7 +51,7 @@ export default function MediaControlBar({
       labels: true,
       scale: 'linear',
       fftSamples: 128,
-      height: 180,
+      height: 300,
       frequencyMin: 200,
       labelsColor: 'rgba(0, 0, 0)',
       labelsHzColor: '#000000',
