@@ -71,6 +71,7 @@
     "survey-core": "^2.5.29",
     "survey-react-ui": "^2.5.29",
     "tailwind-merge": "^3.0.0",
+    "wavesurfer.js": "^7.12.11",
     "zod": "^4.4.3"
   },
   "devDependencies": {
