@@ -87,7 +87,7 @@ export default async function FeaturedBirdSongSection() {
 
       <FeaturedBirdSongPlayer track={track} />
 
-      <div className="mt-5 text-center">
+      <div className="mt-8 text-center">
         <Button asChild className="bg-purple-300 font-black rounded-base">
           <Link href="/recordings">
             <AudioLines className="h-4 w-4" />

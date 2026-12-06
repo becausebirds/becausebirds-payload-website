@@ -35,7 +35,7 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
         <Feather className="h-6 w-6 text-muted-foreground" />
       </h2>
 
-      <Card className="border-2 pb-8 pt-3 border-black dark:border-border bg-amber-50 dark:bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))]">
+      <Card className="border-2 pb-8 pt-3 border-black rounded-none dark:border-border bg-amber-50 dark:bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_hsl(var(--border))]">
         <CardHeader className="">
         </CardHeader>
         <CardContent>
@@ -53,14 +53,13 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
                       })}
                     </time>
                   )}
-                  {authorNames.length > 0 && <span>by {authorNames.join(', ')}</span>}
                   {categoryTitles.length > 0 && <span>in {categoryTitles.join(', ')}</span>}
                 </div>
-      <div className="flex justify-center mt-8">
+      <div className="flex justify-center mt-4">
         <Button asChild className="rounded-base text-gray-900 font-bold !bg-rose-300">
           <Link href="/poetry">
             <Feather className="h-4 w-4" />
-            View all poems →
+            Read more poems →
           </Link>
         </Button>
       </div>

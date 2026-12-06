@@ -86,7 +86,7 @@ export default function FeaturedBirdSongPlayer({ track }: { track: FeaturedTrack
   const soundType = track.soundTypes.join(', ') || 'Recording'
 
   return (
-    <div className="border-2 border-black bg-purple-100 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:border-border dark:bg-card dark:shadow-[4px_4px_0px_0px_hsl(var(--border))]">
+    <div className="border-2 border-black bg-purple-100 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:border-border dark:bg-mauve-600 dark:shadow-[4px_4px_0px_0px_hsl(var(--border))]">
       {/* Spectrogram (always visible) */}
       <div className="w-full min-w-0 px-3 pt-4 sm:px-4">
         <div className="w-full min-w-0 max-w-full overflow-hidden">
@@ -98,8 +98,40 @@ export default function FeaturedBirdSongPlayer({ track }: { track: FeaturedTrack
       </div>
 
       <div className="px-4 pb-4 pt-3">
-        {/* Row 1: play button + bird name */}
+        {/* Metadata on the left, play button vertically centered on the right */}
         <div className="flex min-w-0 items-center gap-3">
+          <div className="min-w-0 flex-1">
+            {/* Row 1: bird name */}
+            <p className="min-w-0 truncate font-black leading-tight text-gray-900 dark:text-gray-100">
+              {track.checklistHref ? (
+                <Link href={track.checklistHref} className="hover:underline">
+                  {track.birdName}
+                </Link>
+              ) : (
+                track.birdName
+              )}
+            </p>
+
+            {/* Row 2: timestamp, date, sound type */}
+            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-mono text-[11px] font-bold tabular-nums text-gray-600 dark:text-gray-300">
+                {fmt(time)} / {fmt(duration)}
+              </span>
+              <span className="text-[11px] font-bold text-gray-600 dark:text-gray-300">{track.date}</span>
+              <span className="rounded border-2 border-black bg-cyan-200 px-1.5 py-px text-[10px] font-black uppercase leading-tight text-gray-900">
+                {soundType}
+              </span>
+            </div>
+
+            {/* Row 3: location */}
+            <p
+              className="mt-1 break-words text-[11px] font-bold text-gray-600 dark:text-gray-300"
+              title={track.notes ?? undefined}
+            >
+              {track.location ?? '—'}
+            </p>
+          </div>
+
           <button
             type="button"
             onClick={handlePlayPause}
@@ -112,36 +144,7 @@ export default function FeaturedBirdSongPlayer({ track }: { track: FeaturedTrack
               <Play className="ml-0.5 h-5 w-5 fill-current" />
             )}
           </button>
-
-          <p className="min-w-0 flex-1 truncate font-black leading-tight text-gray-900 dark:text-gray-100">
-            {track.checklistHref ? (
-              <Link href={track.checklistHref} className="hover:underline">
-                {track.birdName}
-              </Link>
-            ) : (
-              track.birdName
-            )}
-          </p>
         </div>
-
-        {/* Row 2: timestamp, date, sound type */}
-        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="font-mono text-[11px] font-bold tabular-nums text-gray-600 dark:text-gray-300">
-            {fmt(time)} / {fmt(duration)}
-          </span>
-          <span className="text-[11px] font-bold text-gray-600 dark:text-gray-300">{track.date}</span>
-          <span className="rounded border-2 border-black bg-cyan-200 px-1.5 py-px text-[10px] font-black uppercase leading-tight text-gray-900">
-            {soundType}
-          </span>
-        </div>
-
-        {/* Row 3: location */}
-        <p
-          className="mt-1 break-words text-[11px] font-bold text-gray-600 dark:text-gray-300"
-          title={track.notes ?? undefined}
-        >
-          {track.location ?? '—'}
-        </p>
       </div>
     </div>
   )

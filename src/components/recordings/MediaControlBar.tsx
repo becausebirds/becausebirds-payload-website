@@ -51,7 +51,7 @@ export default function MediaControlBar({
       labels: true,
       scale: 'linear',
       fftSamples: 128,
-      height: 300,
+      height: 150,
       frequencyMin: 200,
       labelsColor: 'rgba(0, 0, 0)',
       labelsHzColor: '#000000',
@@ -189,9 +189,40 @@ useEffect(() => {
 
       {/* Always-visible control bar, capped at max-w-2xl and centered on desktop */}
       <div className="mx-auto w-full min-w-0 max-w-2xl px-4 pb-3 pt-2">
-        {/* Row 1: play button + bird name */}
+        {/* Metadata on the left, play button vertically centered on the right */}
         <div className="flex min-w-0 items-center gap-3">
+          <div className="min-w-0 flex-1">
+            {/* Row 1: bird name */}
+            <p className="min-w-0 truncate font-black leading-tight text-gray-900">
+              {track ? track.birdName : 'Select a recording'}
+            </p>
+
+            {/* Row 2: timestamp, date, and sound type on one line */}
+            {track && (
+              <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="font-mono text-[11px] font-bold tabular-nums text-gray-600">
+                  {fmt(time)} / {fmt(duration)}
+                </span>
+                <span className="text-[11px] font-bold text-gray-600">
+                  {track.date}
+                </span>
+                <span className="rounded border-2 border-black bg-cyan-200 px-1.5 py-px text-[10px] font-black uppercase leading-tight text-gray-900">
+                  {soundType}
+                </span>
+              </div>
+            )}
+
+            {/* Row 3: location on its own line */}
+            <p
+              className="mt-1 break-words text-[11px] font-bold text-gray-600"
+              title={track?.notes ?? undefined}
+            >
+              {track ? track.location ?? '—' : '—'}
+            </p>
+          </div>
+
           <button
+            type="button"
             onClick={() => wsRef.current?.playPause()}
             disabled={!track}
             aria-label={isPlaying ? 'Pause' : 'Play'}
@@ -203,34 +234,7 @@ useEffect(() => {
               <Play className="ml-0.5 h-5 w-5 fill-current" />
             )}
           </button>
-
-          <p className="min-w-0 flex-1 truncate font-black leading-tight text-gray-900">
-            {track ? track.birdName : 'Select a recording'}
-          </p>
         </div>
-
-        {/* Row 3: timestamp, date, and checklist link on one line */}
-        {track && (
-          <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-mono text-[11px] font-bold tabular-nums text-gray-600">
-              {fmt(time)} / {fmt(duration)}
-            </span>
-            <span className="text-[11px] font-bold text-gray-600">
-              {track.date}
-            </span>
-            <span className="rounded border-2 border-black bg-cyan-200 px-1.5 py-px text-[10px] font-black uppercase leading-tight text-gray-900">
-              {soundType}
-            </span>
-          </div>
-        )}
-
-        {/* Row 4: location on its own line */}
-        <p
-          className="mt-1 break-words text-[11px] font-bold text-gray-600"
-          title={track?.notes ?? undefined}
-        >
-          {track ? track.location ?? '—' : '—'}
-        </p>
       </div>
     </div>
   )
