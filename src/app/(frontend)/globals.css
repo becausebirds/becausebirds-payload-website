@@ -205,3 +205,18 @@ html[data-theme='light'] {
 .marker-cluster {
   color: #000 !important;
 }
+
+.player-wave {
+  overflow: hidden;      /* the 15k px track may never widen this box */
+  contain: paint;
+}
+
+.player-wave::part(scroll) {
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior-x: contain;  /* sideways swipes stay in the box, page doesn't pan */
+}
+
+.player-wave::part(wrapper) {
+  max-width: none;
+}
