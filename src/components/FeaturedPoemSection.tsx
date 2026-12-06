@@ -29,7 +29,7 @@ const authorNames = authors.map((a) => a?.name).filter(Boolean) as string[]
     .map((c) => (typeof c === 'object' ? c?.title : null))
     .filter(Boolean) as string[]
   return (
-    <section>
+    <section className="mb-6">
       <h2 className="flex items-center gap-2 text-4xl font-black mb-6 tracking-tight text-gray-900 dark:text-foreground">
         Bird poem
         <Feather className="h-6 w-6 text-muted-foreground" />

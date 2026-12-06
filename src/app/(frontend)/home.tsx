@@ -16,6 +16,7 @@ import RandomChecklists from '@/components/RandomChecklists'
 import { Newspaper, CircuitBoard, HelpCircle } from 'lucide-react'
 import FeaturedPoemSection from '@/components/FeaturedPoemSection'
 import type { Metadata } from 'next'
+import FeaturedBirdSongSection from '@/components/FeaturedBirdSongSection'
 
 export const metadata: Metadata = {
   title: 'Because Birds | a birdwatching blog by Jeff Mann',
@@ -324,12 +325,14 @@ View all posts →</Button>
     )}
   </div>
 )}
-  {/* ── Bird Poem (centered, same width as a two-column section on desktop) ── */}
-  <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-    <div className="md:col-start-2 md:col-span-2">
+    {/* ── Poem + Bird Song side by side ── */}
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+    <div className="min-w-0">
       <FeaturedPoemSection />
     </div>
+    <FeaturedBirdSongSection />
   </div>
+
 
 
 

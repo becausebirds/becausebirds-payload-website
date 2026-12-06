@@ -24,7 +24,13 @@ export default async function FeaturedPhotoSection() {
       limit: 1,
       depth: 2,
       sort: '-updatedAt',
-      where: { featured: { equals: true } },
+      where: {
+        and: [
+          { featured: { equals: true } },
+          { mimeType: { like: 'image/' } },
+        ],
+      },
+
     })
 
     const m = docs[0] as any
