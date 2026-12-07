@@ -6,6 +6,15 @@ import WaveSurfer from 'wavesurfer.js'
 import SpectrogramPlugin from 'wavesurfer.js/dist/plugins/spectrogram.esm.js'
 import { Play, Pause } from 'lucide-react'
 
+declare global {
+  interface Window {
+    plausible?: (
+      eventName: string,
+      options?: { props?: Record<string, string>; callback?: () => void }
+    ) => void
+  }
+}
+
 export type FeaturedTrack = {
   url: string
   birdName: string
@@ -31,7 +40,7 @@ export default function FeaturedBirdSongPlayer({ track }: { track: FeaturedTrack
   const [time, setTime] = useState(0)
   const [duration, setDuration] = useState(0)
 
-    useEffect(() => {
+  useEffect(() => {
     const ws = WaveSurfer.create({
       container: containerRef.current!,
       waveColor: '#64748b',
@@ -47,7 +56,7 @@ export default function FeaturedBirdSongPlayer({ track }: { track: FeaturedTrack
           labels: false,
           scale: 'linear',
           fftSamples: 128,
-          height: 200,
+          height: 300,
           frequencyMin: 200,
           labelsColor: 'rgba(0, 0, 0)',
           labelsHzColor: '#000000',
@@ -80,7 +89,20 @@ export default function FeaturedBirdSongPlayer({ track }: { track: FeaturedTrack
   }, [track.url])
 
   const handlePlayPause = () => {
-    wsRef.current?.playPause()
+    const ws = wsRef.current
+    if (!ws) return
+
+    if (!isPlaying) {
+      window.plausible?.('Play Audio', {
+        props: {
+          bird: track.birdName,
+          location: track.location ?? 'Unknown',
+          date: track.date,
+        },
+      })
+    }
+
+    ws.playPause()
   }
 
   const soundType = track.soundTypes.join(', ') || 'Recording'

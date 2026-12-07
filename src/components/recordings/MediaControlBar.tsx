@@ -188,7 +188,7 @@ useEffect(() => {
       </div>
 
       {/* Always-visible control bar, capped at max-w-2xl and centered on desktop */}
-      <div className="mx-auto w-full min-w-0 max-w-2xl px-4 pb-3 pt-2">
+      <div className="mx-auto w-full min-w-0 max-w-2xl px-4 pb-3 pt-5">
         {/* Metadata on the left, play button vertically centered on the right */}
         <div className="flex min-w-0 items-center gap-3">
           <div className="min-w-0 flex-1">

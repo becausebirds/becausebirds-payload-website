@@ -6,6 +6,15 @@ import { ChevronDown, ChevronUp, Clock, Calendar, MapPin, Headphones } from 'luc
 import { Button } from '@/components/ui/button'
 import MediaControlBar, { type Track } from './MediaControlBar'
 
+declare global {
+  interface Window {
+    plausible?: (
+      eventName: string,
+      options?: { props?: Record<string, string>; callback?: () => void }
+    ) => void
+  }
+}
+
 export type Recording = {
   id: string
   url: string
@@ -209,12 +218,22 @@ export default function RecordingGallery({ birds }: { birds: BirdEntry[] }) {
 
   const handlePlay = (bird: BirdEntry, rec: Recording) => {
     const location = [rec.county, rec.region, rec.country].filter(Boolean).join(' · ') || null
+    const date = formatDate(rec.date)
+
+    window.plausible?.('Play Audio', {
+      props: {
+        bird: bird.name,
+        location: location ?? 'Unknown',
+        date,
+      },
+    })
+
     setTrack({
       id: rec.id,
       url: rec.url,
       birdName: bird.name,
       soundTypes: rec.soundTypes,
-      date: formatDate(rec.date),
+      date,
       location,
       notes: rec.mediaNotes,
     })
