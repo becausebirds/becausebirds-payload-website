@@ -132,10 +132,14 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'bird-detections': BirdDetection;
+    'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'bird-detections': BirdDetectionsSelect<false> | BirdDetectionsSelect<true>;
+    'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -144,6 +148,7 @@ export interface Config {
   user: User;
   jobs: {
     tasks: {
+      fetchBirdDetections: TaskFetchBirdDetections;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -999,6 +1004,10 @@ export interface Poetry {
     description?: string | null;
   };
   excerpt?: string | null;
+  /**
+   * Show this poem in the homepage "Bird poem" section. Use on one poem at a time.
+   */
+  featured?: boolean | null;
   publishedAt?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
@@ -1041,6 +1050,10 @@ export interface BirdMedia {
    * Quality rating out of 5 stars.
    */
   rating?: number | null;
+  /**
+   * Show this item in a homepage section.
+   */
+  featured?: boolean | null;
   /**
    * Recording equipment used (for audio clips).
    */
@@ -1112,6 +1125,10 @@ export interface BirdChecklist {
    * Private checklists will not have a public page.
    */
   private?: boolean | null;
+  /**
+   * Show this item in a homepage section.
+   */
+  featured?: boolean | null;
   ebirdChecklistId?: string | null;
   /**
    * Public URL slug. Automatically generated from eBird checklist ID.
@@ -1666,7 +1683,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'schedulePublish';
+        taskSlug: 'inline' | 'fetchBirdDetections' | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -1699,10 +1716,19 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'fetchBirdDetections' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
+  meta?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2237,6 +2263,7 @@ export interface PoetrySelect<T extends boolean = true> {
         description?: T;
       };
   excerpt?: T;
+  featured?: T;
   publishedAt?: T;
   generateSlug?: T;
   slug?: T;
@@ -2392,6 +2419,7 @@ export interface BirdMediaSelect<T extends boolean = true> {
         duet?: T;
       };
   rating?: T;
+  featured?: T;
   equipment?:
     | T
     | {
@@ -2492,6 +2520,7 @@ export interface VisitorsSelect<T extends boolean = true> {
 export interface BirdChecklistsSelect<T extends boolean = true> {
   importField?: T;
   private?: T;
+  featured?: T;
   ebirdChecklistId?: T;
   slug?: T;
   title?: T;
@@ -2888,6 +2917,7 @@ export interface PayloadJobsSelect<T extends boolean = true> {
   queue?: T;
   waitUntil?: T;
   processing?: T;
+  meta?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2995,6 +3025,43 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bird-detections".
+ */
+export interface BirdDetection {
+  id: number;
+  date?: string | null;
+  fetchedAt?: string | null;
+  totalDetections?: number | null;
+  birds?:
+    | {
+        name: string;
+        count: number;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats".
+ */
+export interface PayloadJobsStat {
+  id: number;
+  stats?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -3041,6 +3108,35 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bird-detections_select".
+ */
+export interface BirdDetectionsSelect<T extends boolean = true> {
+  date?: T;
+  fetchedAt?: T;
+  totalDetections?: T;
+  birds?:
+    | T
+    | {
+        name?: T;
+        count?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats_select".
+ */
+export interface PayloadJobsStatsSelect<T extends boolean = true> {
+  stats?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -3048,6 +3144,14 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskFetchBirdDetections".
+ */
+export interface TaskFetchBirdDetections {
+  input?: unknown;
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
