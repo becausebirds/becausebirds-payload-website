@@ -82,7 +82,7 @@ export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
   },
   meta: {
     description: 'A blog about birding, birdsong recording, and tech written by Jeff Mann',
-    title: 'Because Birds',
+    title: 'Because Birds - A bird blog by Jeff Mann',
   },
   title: 'Home',
   content: [],

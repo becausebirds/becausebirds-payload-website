@@ -9,7 +9,6 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
-import { homeStatic } from '@/endpoints/seed/home-static'
 
 import type { Post, Page } from '@/payload-types'
 
@@ -179,10 +178,6 @@ export default async function Page({ params: paramsPromise }: Args) {
   page = (await queryPageBySlug({
     slug: decodedSlug,
   })) as Page | null
-
-  if (!page && slug === 'home') {
-    page = homeStatic as Page
-  }
 
   if (!page) {
     return <PayloadRedirects url={url} />
