@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
+import { Footer } from '@/components/Footer'
 import { Feather } from 'lucide-react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
