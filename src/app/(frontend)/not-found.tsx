@@ -1,24 +1,17 @@
-'use client'
 
-import { useEffect } from 'react'
+
 import Link from 'next/link'
 import React from 'react'
 
 import { Button } from '@/components/ui/button'
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
-
-declare const plausible: (event: string, options?: { props?: Record<string, string> }) => void
+import { Footer } from '@/components/Footer'
+import PlausibleNotFound from '@/components/PlausibleNotFound'
 
 export default function NotFound() {
-  useEffect(() => {
-    if (typeof plausible === 'function') {
-      plausible('404', { props: { path: document.location.pathname } })
-    }
-  }, [])
-
   return (
-    <div className="relative min-h-screen bg-white dark:bg-black p-2 sm:p-4 md:p-6 lg:p-8">
+    <div className="relative min-h-screen ...">
+      <PlausibleNotFound />
       {/* SVG Background */}
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-100"

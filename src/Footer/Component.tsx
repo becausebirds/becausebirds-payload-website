@@ -1,5 +1,6 @@
 import { CMSLink } from '@/components/Link'
 import { getCachedGlobal } from '@/utilities/getGlobals'
+import BirdDetections from '@/components/BirdDetections'
 
 export async function Footer() {
   const footerData = await getCachedGlobal('footer', 1)()
@@ -8,6 +9,7 @@ export async function Footer() {
   return (
     <footer className="mt-auto border-t border-zinc-800">
       <div className="container py-8 gap-8 flex flex-col">
+          <BirdDetections />
         <div className="prose text-center max-w-none flex flex-col items-center gap-4">
           <h3 className="text-sm font-black uppercase tracking-wider text-foreground">
             Explore More

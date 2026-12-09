@@ -1,6 +1,6 @@
 import { Skeleton } from '@/components/ui/skeleton'
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
+import { Footer } from '@/components/Footer'
 
 export default function BirdSpeciesLoading() {
   return (

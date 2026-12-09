@@ -8,6 +8,8 @@ import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import postmarkTransport from 'nodemailer-postmark-transport'
 import { createTransport } from 'nodemailer'
 
+import { fetchBirdDetections } from './jobs/fetchBirdDetections'
+
 import { Archive } from './blocks/ArchiveBlock/config'
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
@@ -96,7 +98,25 @@ export default buildConfig({
     Microposts,
   ],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [Header, Footer, {
+    slug: 'bird-detections',
+    access: {
+      read: () => true,
+    },
+    fields: [
+      { name: 'date', type: 'text' },
+      { name: 'fetchedAt', type: 'date' },
+      { name: 'totalDetections', type: 'number', defaultValue: 0 },
+      {
+        name: 'birds',
+        type: 'array',
+        fields: [
+          { name: 'name', type: 'text', required: true },
+          { name: 'count', type: 'number', required: true },
+        ],
+      },
+    ],
+  },],
   endpoints: [
                 {
                   path: '/micropub',
@@ -334,7 +354,13 @@ export default buildConfig({
         return authHeader === `Bearer ${secret}`
       },
     },
-    tasks: [],
+    tasks: [fetchBirdDetections],
+    autoRun: [
+      {
+        cron: '*/15 * * * *', // every 15 minutes
+        queue: 'default',
+      },
+    ],
   },
 
   // Use Postmark when token is available (prod), fall back to Ethereal (build/dev)

@@ -111,12 +111,15 @@ export default function BirdChecklistExplorerClient({
 
   return (
     <div className="space-y-8">
-      {/* ── Header ── */}
-      <div className="border-2 border-black bg-yellow-300 p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-        <h1 className="text-3xl text-black uppercase font-bold flex gap-3 items-center">
-          Bird Checklist Explorer
-        </h1>
-        <p className="mt-3 font-base text-black">
+            {/* ── Header ── */}
+      <div className="mb-10">
+        <div className="flex items-center gap-3 mb-4">
+          <h1 className="text-4xl md:text-4xl font-bold tracking-tighter text-gray-900 dark:text-foreground mb-4">
+    Bird checklist explorer{' '}
+    <ClipboardList className="inline-block w-8 h-8 align-middle text-black dark:text-white" />
+  </h1>
+        </div>
+        <p className="text-base leading-relaxed max-w-3xl text-gray-600 dark:text-gray-400">
           Explore my {publicChecklists.length} birding checklists by using the
           map or list below. Click to zoom in to see bird checklists I created
           at specific locations.

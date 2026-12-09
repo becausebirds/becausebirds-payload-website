@@ -1,7 +1,7 @@
 import { Feather, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
+import { Footer } from '@/components/Footer'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 

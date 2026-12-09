@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
+import { Footer } from '@/components/Footer'
 import SignGuestBookForm from '@/components/SignGuestBookForm'
 import VisitorsList from '@/components/VisitorsList'
 

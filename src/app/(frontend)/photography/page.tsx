@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
+import { Footer } from '@/components/Footer'
 import PhotographyGalleryClient from './PhotographyGalleryClient'
 import { getPhotographyData } from '@/lib/getPhotographyData'
 

@@ -1,8 +1,7 @@
 //bird-checklists/page.tsx
 import BirdChecklistExplorer from '@/components/BirdChecklistExplorer'
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
-import RecentChecklists from '@/components/RecentChecklists'
+import { Footer } from '@/components/Footer'
 
 export const dynamic = 'force-static'
 export const revalidate = false

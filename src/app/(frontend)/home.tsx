@@ -16,7 +16,7 @@ import RandomChecklists from '@/components/RandomChecklists'
 import { Newspaper, CircuitBoard, HelpCircle } from 'lucide-react'
 import FeaturedPoemSection from '@/components/FeaturedPoemSection'
 import type { Metadata } from 'next'
-import FeaturedBirdSongSection from '@/components/FeaturedBirdSongSection'
+import FeaturedBirdSongSection from '@/components/FeaturedBirdSongSection'  
 
 export const metadata: Metadata = {
   title: 'Because Birds | a birdwatching blog by Jeff Mann',

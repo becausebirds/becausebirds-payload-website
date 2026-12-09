@@ -2,7 +2,7 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import Link from 'next/link'
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
+import { Footer } from '@/components/Footer'
 import type { Poetry } from '@/payload-types'
 import { Feather } from 'lucide-react'
 

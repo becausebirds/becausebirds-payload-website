@@ -122,8 +122,8 @@ export default function AddCommentForm({
   }
 
   return (
-    <div className="border-2 border-black p-8 bg-[oklch(96.79%_0.0654_102.26)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] my-8 dark:text-black">
-      <h3 className="text-2xl font-bold uppercase tracking-tighter font-['Courier_New',monospace] mt-0 mb-2">
+    <div className="border-2 border-black p-8 bg-[oklch(96.79%_0.0654_102.26)] dark:bg-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] my-8 dark:text-black">
+      <h3 className="text-2xl font-bold uppercase tracking-tighter font-['Courier_New',monospace] mt-0 mb-2 dark:text-white">
         {replyAuthor ? (
           <>Replying to <em>{replyAuthor}</em></>
         ) : (
@@ -143,7 +143,7 @@ export default function AddCommentForm({
 
       {/* Quoted comment being replied to */}
       {replyAuthor && replyContent && (
-        <div className="border-l-4 border-black pl-4 py-2 mb-6 bg-[oklch(94%_0.04_90)] text-sm italic text-gray-600 dark:text-gray-800">
+        <div className="border-l-4 border-black pl-4 py-2 mb-6 bg-[oklch(94%_0.04_90)] text-sm italic text-gray-600 dark:text-gray-800 dark:bg-background dark:text-white">
           <span className="not-italic font-semibold text-black">{replyAuthor} wrote:</span>
           <p
             className="mt-1 mb-0 [&_a]:underline [&_a]:text-blue-700"
@@ -158,82 +158,94 @@ export default function AddCommentForm({
         </p>
       )}
 
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5">
-          {/* Honeypot — hidden from users, bots fill it */}
-          <div className="absolute left-[-9999px]" aria-hidden="true">
-            <FormField
-              control={form.control}
-              name="fax_number"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="dark:text-black">Fax Number</FormLabel>
-                  <FormControl>
-                    <Input tabIndex={-1} autoComplete="off" {...field} />
-                  </FormControl>
-                </FormItem>
-              )}
+     <Form {...form}>
+  <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5">
+    {/* Honeypot — hidden from users, bots fill it */}
+    <div className="absolute left-[-9999px]" aria-hidden="true">
+      <FormField
+        control={form.control}
+        name="fax_number"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel className="text-black">Fax Number</FormLabel>
+            <FormControl>
+              <Input tabIndex={-1} autoComplete="off" {...field} />
+            </FormControl>
+          </FormItem>
+        )}
+      />
+    </div>
+
+    <FormField
+      control={form.control}
+      name="author"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel className="text-black dark:text-white">Name *</FormLabel>
+          <FormControl>
+            <Input
+              placeholder="Your name"
+              {...field}
+              className="bg-white text-black placeholder:text-gray-500"
             />
-          </div>
+          </FormControl>
+          {fieldErrors.author && (
+            <p className="text-red-600 text-xs mt-1">{fieldErrors.author}</p>
+          )}
+        </FormItem>
+      )}
+    />
 
-          <FormField
-            control={form.control}
-            name="author"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="dark:text-black">Name *</FormLabel>
-                <FormControl>
-                  <Input placeholder="Your name" {...field} className="dark:bg-white dark:text-black" />
-                </FormControl>
-                {fieldErrors.author && (
-                  <p className="text-red-600 text-xs mt-1">{fieldErrors.author}</p>
-                )}
-              </FormItem>
-            )}
-          />
+    <FormField
+      control={form.control}
+      name="email"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel className="text-black dark:text-white">
+            Email (optional, include if you want to be notified of a reply)
+          </FormLabel>
+          <FormControl>
+            <Input
+              type="email"
+              placeholder="you@example.com"
+              {...field}
+              className="bg-white text-black placeholder:text-gray-500"
+            />
+          </FormControl>
+          {fieldErrors.email && (
+            <p className="text-red-600 text-xs mt-1">{fieldErrors.email}</p>
+          )}
+        </FormItem>
+      )}
+    />
 
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="dark:text-black">Email (optional, include if you want to be notified of a reply)</FormLabel>
-                <FormControl>
-                  <Input type="email" placeholder="you@example.com" {...field} className="dark:bg-white dark:text-black" />
-                </FormControl>
-                {fieldErrors.email && (
-                  <p className="text-red-600 text-xs mt-1">{fieldErrors.email}</p>
-                )}
-              </FormItem>
-            )}
-          />
+    <FormField
+      control={form.control}
+      name="content"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel className="text-black dark:text-white">Comment *</FormLabel>
+          <FormControl>
+            <Textarea
+              placeholder="Write your comment…"
+              className="min-h-[120px] resize-y bg-white text-black placeholder:text-gray-600"
+              rows={5}
+              {...field}
+            />
+          </FormControl>
+          {fieldErrors.content && (
+            <p className="text-red-600 text-xs mt-1">{fieldErrors.content}</p>
+          )}
+        </FormItem>
+      )}
+    />
 
-          <FormField
-            control={form.control}
-            name="content"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="dark:text-black">Comment *</FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Write your comment…"
-                    className="min-h-[120px] resize-y dark:bg-white dark:text-black"
-                    rows={5}
-                    {...field}
-                  />
-                </FormControl>
-                {fieldErrors.content && (
-                  <p className="text-red-600 text-xs mt-1">{fieldErrors.content}</p>
-                )}
-              </FormItem>
-            )}
-          />
+    <Button type="submit" disabled={isSubmitting} className="self-start">
+      {isSubmitting ? 'Submitting…' : replyAuthor ? 'Post reply' : 'Post comment'}
+    </Button>
+  </form>
+</Form>
 
-          <Button type="submit" disabled={isSubmitting} className="self-start">
-            {isSubmitting ? 'Submitting…' : replyAuthor ? 'Post reply' : 'Post comment'}
-          </Button>
-        </form>
-      </Form>
     </div>
   )
 }

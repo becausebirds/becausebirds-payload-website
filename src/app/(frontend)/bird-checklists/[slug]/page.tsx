@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import NavBar from '@/components/navbar'
-import Footer from '@/components/Footer'
+import { Footer } from '@/components/Footer'
 import BirdChecklistComponent from '@/blocks/BirdChecklist/Component'
 import PlausiblePageTracker from '@/components/PlausiblePageTracker'
 import Link from 'next/link'
