@@ -20,11 +20,18 @@ COPY . .
 RUN pnpm build
 
 FROM base AS runner
+ENV NODE_ENV=production
+
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --prod
+# Full install: the Payload CLI needs dev tooling (e.g. tsx) to load the TS config
+RUN pnpm install --frozen-lockfile
+
 COPY --from=builder /home/node/app/.next ./.next
 COPY --from=builder /home/node/app/public ./public
-COPY --from=builder /home/node/app/package.json ./
+COPY --from=builder /home/node/app/src ./src
+COPY --from=builder /home/node/app/tsconfig.json ./
+COPY --from=builder /home/node/app/next.config.* ./
+COPY --from=builder /home/node/app/next-env.d.ts ./
 
 RUN pnpm exec playwright install chromium \
     && npx playwright install-deps chromium
